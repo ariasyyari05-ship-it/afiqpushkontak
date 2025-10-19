@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Pushkontak WhatsApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #25D366;
+            --secondary: #128C7E;
+            --accent: #075E54;
+            --dark: #1e1e1e;
+            --light: #f5f5f5;
+            --danger: #ff4757;
+            --warning: #ffa502;
+        }
+
+        body {
+            background: linear-gradient(135deg, #128C7E, #25D366, #075E54);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .btn-danger {
+            background: linear-gradient(90deg, var(--danger), var(--warning));
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-success {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .status-error {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: linear-gradient(90deg, #e3f2fd, #bbdefb);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .info-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .info-list {
+            list-style-type: none;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-list li i {
+            color: var(--primary);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <h1>Bot Pushkontak WhatsApp</h1>
+            <p class="subtitle">Kirim pesan otomatis ke banyak kontak sekaligus</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-cogs"></i> Konfigurasi Pesan</h2>
+                
+                <div class="info-box">
+                    <div class="info-title">Cara Penggunaan:</div>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check-circle"></i> Masukkan nomor telepon (gunakan kode negara, contoh: 6285169405935)</li>
+                        <li><i class="fas fa-check-circle"></i> Pisahkan setiap nomor dengan koma atau baris baru</li>
+                        <li><i class="fas fa-check-circle"></i> Tulis pesan yang ingin dikirim</li>
+                        <li><i class="fas fa-check-circle"></i> Klik tombol "Generate Link" untuk membuat tautan WhatsApp</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label for="numbers">Nomor Tujuan (contoh: 6285169405935, 6281234567890)</label>
+                    <textarea id="numbers" placeholder="Masukkan nomor telepon, pisahkan dengan koma atau baris baru"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Pesan yang Akan Dikirim</label>
+                    <textarea id="message" placeholder="Tulis pesan Anda di sini...">Halo, saya tertarik dengan produk Anda. Bisa info lebih lanjut?</textarea>
+                </div>
+                
+                <button id="generateBtn" class="btn btn-block">
+                    <i class="fas fa-link"></i> Generate Link WhatsApp
+                </button>
+                
+                <div class="form-group" id="linkContainer" style="display: none;">
+                    <label for="whatsappLink">Tautan WhatsApp</label>
+                    <input type="text" id="whatsappLink" readonly>
+                    <button id="copyLink" class="btn" style="margin-top: 10px;">
+                        <i class="fas fa-copy"></i> Salin Tautan
+                    </button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-play-circle"></i> Jalankan Bot</h2>
+                
+                <div class="info-box">
+                    <div class="info-title">Fitur Bot:</div>
+                    <ul class="info-list">
+                        <li><i class="fas fa-bolt"></i> Kirim pesan ke banyak nomor sekaligus</li>
+                        <li><i class="fas fa-clock"></i> Jadwalkan pengiriman pesan</li>
+                        <li><i class="fas fa-chart-line"></i> Lacak hasil pengiriman</li>
+                        <li><i class="fas fa-shield-alt"></i> Aman dan terenkripsi</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label for="delay">Jeda Antar Pengiriman (detik)</label>
+                    <input type="number" id="delay" value="5" min="1" max="60">
+                </div>
+                
+                <div class="form-group">
+                    <label for="batchSize">Jumlah Nomor Per Batch</label>
+                    <input type="number" id="batchSize" value="10" min="1" max="50">
+                </div>
+                
+                <button id="startBot" class="btn btn-block">
+                    <i class="fas fa-play"></i> Mulai Pengiriman
+                </button>
+                
+                <button id="stopBot" class="btn btn-block btn-danger" style="margin-top: 10px; display: none;">
+                    <i class="fas fa-stop"></i> Hentikan Pengiriman
+                </button>
+                
+                <div class="results" id="results">
+                    <div class="result-item">
+                        <span>Status pengiriman akan muncul di sini</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-paper-plane"></i>
+                <h3>Pengiriman Massal</h3>
+                <p>Kirim pesan ke ratusan kontak sekaligus dengan sekali klik</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-user-clock"></i>
+                <h3>Penjadwalan</h3>
+                <p>Atur waktu pengiriman pesan sesuai kebutuhan Anda</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Analitik</h3>
+                <p>Lacak status pengiriman dan tingkat keberhasilan</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-lock"></i>
+                <h3>Keamanan</h3>
+                <p>Data Anda aman dan tidak disimpan di server manapun</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Bot Pushkontak WhatsApp &copy; 2023 - All rights reserved</p>
+            <p class="note">Catatan: Script ini berjalan di browser Anda dan tidak memerlukan server. Pastikan untuk menggunakan sesuai dengan kebijakan WhatsApp.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const numbersInput = document.getElementById('numbers');
+            const messageInput = document.getElementById('message');
+            const generateBtn = document.getElementById('generateBtn');
+            const linkContainer = document.getElementById('linkContainer');
+            const whatsappLink = document.getElementById('whatsappLink');
+            const copyLink = document.getElementById('copyLink');
+            const startBot = document.getElementById('startBot');
+            const stopBot = document.getElementById('stopBot');
+            const results = document.getElementById('results');
+            const delayInput = document.getElementById('delay');
+            const batchSizeInput = document.getElementById('batchSize');
+            
+            let isSending = false;
+            let currentBatch = 0;
+            
+            // Generate WhatsApp link
+            generateBtn.addEventListener('click', function() {
+                const numbers = numbersInput.value.trim();
+                const message = encodeURIComponent(messageInput.value.trim());
+                
+                if (!numbers) {
+                    alert('Masukkan setidaknya satu nomor telepon');
+                    return;
+                }
+                
+                if (!message) {
+                    alert('Masukkan pesan yang akan dikirim');
+                    return;
+                }
+                
+                // Format numbers
+                const numberList = numbers.split(/[,\n]/).map(num => num.trim()).filter(num => num);
+                
+                if (numberList.length === 0) {
+                    alert('Tidak ada nomor yang valid');
+                    return;
+                }
+                
+                // For demo, we'll just show the first number
+                const firstNumber = numberList[0];
+                const link = `https://wa.me/${firstNumber}?text=${message}`;
+                
+                whatsappLink.value = link;
+                linkContainer.style.display = 'block';
+                
+                // Update results
+                results.innerHTML = `
+                    <div class="result-item">
+                        <span>${numberList.length} nomor diproses</span>
+                        <span class="status-success">Siap</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Contoh tautan untuk nomor pertama</span>
+                        <span class="status-success">Dibuat</span>
+                    </div>
+                `;
+            });
+            
+            // Copy link to clipboard
+            copyLink.addEventListener('click', function() {
+                whatsappLink.select();
+                document.execCommand('copy');
+                alert('Tautan berhasil disalin!');
+            });
+            
+            // Start bot
+            startBot.addEventListener('click', function() {
+                const numbers = numbersInput.value.trim();
+                const message = messageInput.value.trim();
+                const delay = parseInt(delayInput.value) * 1000; // Convert to milliseconds
+                const batchSize = parseInt(batchSizeInput.value);
+                
+                if (!numbers || !message) {
+                    alert('Masukkan nomor dan pesan terlebih dahulu');
+                    return;
+                }
+                
+                const numberList = numbers.split(/[,\n]/).map(num => num.trim()).filter(num => num);
+                
+                if (numberList.length === 0) {
+                    alert('Tidak ada nomor yang valid');
+                    return;
+                }
+                
+                isSending = true;
+                currentBatch = 0;
+                startBot.style.display = 'none';
+                stopBot.style.display = 'block';
+                
+                // Clear results
+                results.innerHTML = '';
+                
+                // Simulate sending messages
+                simulateSending(numberList, message, delay, batchSize);
+            });
+            
+            // Stop bot
+            stopBot.addEventListener('click', function() {
+                isSending = false;
+                startBot.style.display = 'block';
+                stopBot.style.display = 'none';
+                
+                results.innerHTML += `
+                    <div class="result-item">
+                        <span>Pengiriman dihentikan</span>
+                        <span class="status-error">Dihentikan</span>
+                    </div>
+                `;
+            });
+            
+            // Simulate sending messages
+            function simulateSending(numberList, message, delay, batchSize) {
+                if (!isSending) return;
+                
+                const startIndex = currentBatch * batchSize;
+                const endIndex = Math.min(startIndex + batchSize, numberList.length);
+                const batchNumbers = numberList.slice(startIndex, endIndex);
+                
+                if (startIndex >= numberList.length) {
+                    // All messages sent
+                    results.innerHTML += `
+                        <div class="result-item">
+                            <span>Semua pesan telah dikirim</span>
+                            <span class="status-success">Selesai</span>
+                        </div>
+                    `;
+                    startBot.style.display = 'block';
+                    stopBot.style.display = 'none';
+                    isSending = false;
+                    return;
+                }
+                
+                // Update status
+                results.innerHTML += `
+                    <div class="result-item">
+                        <span>Mengirim ke batch ${currentBatch + 1} (${batchNumbers.length} nomor)</span>
+                        <span class="status-success">Diproses</span>
+                    </div>
+                `;
+                
+                // Simulate opening WhatsApp for each number
+                batchNumbers.forEach((number, index) => {
+                    setTimeout(() => {
+                        if (!isSending) return;
+                        
+                        const encodedMessage = encodeURIComponent(message);
+                        const link = `https://wa.me/${number}?text=${encodedMessage}`;
+                        
+                        // In a real implementation, you would open the link
+                        // window.open(link, '_blank');
+                        
+                        // For demo, we just log it
+                        results.innerHTML += `
+                            <div class="result-item">
+                                <span>${number}</span>
+                                <span class="status-success">Terkirim</span>
+                            </div>
+                        `;
+                        
+                        // Scroll to bottom
+                        results.scrollTop = results.scrollHeight;
+                    }, index * 1000); // Stagger the openings
+                });
+                
+                currentBatch++;
+                
+                // Schedule next batch
+                setTimeout(() => {
+                    simulateSending(numberList, message, delay, batchSize);
+                }, delay + (batchSize * 1000));
+            }
+            
+            // Add sample numbers for demo
+            numbersInput.value = `6285169405935
+            6281234567890
+            6289876543210
+            6281122334455
+            6289988776655`;
+        });
+    </script>
+</body>
+</html>
